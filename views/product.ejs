@@ -1,0 +1,26 @@
+<%- include('partials/header', { title: p.name }) %>
+<div class="container my-4">
+  <a href="/catalog" class="btn btn-outline-dark mb-3">
+    <span class="me-1">←</span> Назад в каталог
+  </a>
+  <div class="row">
+    <div class="col-md-5 mb-3">
+      <img src="/img/products/<%= p.image %>" class="product-photo" alt="<%= p.name %>">
+    </div>
+    <div class="col-md-7">
+      <h2><%= p.name %></h2>
+      <p class="fs-3 fw-bold"><%= Number(p.price).toLocaleString('ru-RU') %> ₽</p>
+      <ul class="list-group mb-3">
+        <li class="list-group-item">Категория: <%= p.category %></li>
+        <li class="list-group-item">Страна-производитель: <%= p.country %></li>
+        <li class="list-group-item">Год выпуска: <%= p.year %></li>
+        <li class="list-group-item">Модель: <%= p.model %></li>
+        <li class="list-group-item">В наличии: <%= p.quantity %> шт.</li>
+      </ul>
+      <% if (!user || user.role !== 'admin') { %>
+        <button class="btn btn-warning btn-lg" data-cart="add" data-id="<%= p.id %>">В корзину</button>
+      <% } %>
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>

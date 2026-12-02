@@ -54,10 +54,12 @@ CREATE TABLE order_items (
 
 INSERT INTO categories(name) VALUES ('Мячи'), ('Тренажёры'), ('Одежда');
 
-INSERT INTO products(name, price, year, country, model, quantity, image, category_id) VALUES
-('Футбольный мяч Adidas', 2990, 2024, 'Пакистан', 'Tango 24', 15, 'ball1.jpg', 1),
-('Баскетбольный мяч Spalding', 3490, 2023, 'Китай', 'TF-1000', 10, 'ball2.jpg', 1),
-('Беговая дорожка Torneo', 45990, 2024, 'Китай', 'Vita T-205', 3, 'treadmill.jpg', 2),
-('Гантели наборные 20 кг', 5490, 2022, 'Россия', 'HM-20', 8, 'dumbbell.jpg', 2),
-('Футболка Nike Dri-FIT', 2790, 2025, 'Вьетнам', 'DF-Run', 25, 'tshirt.jpg', 3),
-('Кроссовки Asics Gel', 8990, 2025, 'Индонезия', 'Gel-Pulse 15', 0, 'shoes.jpg', 3);
+INSERT INTO products (name, price, [year], country, model, quantity, image, category_id) VALUES
+('Футбольный мяч', 2990, 2024, 'Пакистан', 'Классик', 15, 'ball1.jpg', 1),
+('Баскетбольный мяч', 3490, 2023, 'Китай', 'Профи', 10, 'ball2.jpg', 1),
+('Беговая дорожка', 45990, 2024, 'Китай', 'Домашняя', 3, 'treadmill.jpg', 2),
+('Гантели наборные 20 кг', 5490, 2022, 'Россия', 'Стандарт', 8, 'dumbbell.jpg', 2),
+('Футболка спортивная', 2790, 2025, 'Вьетнам', 'Дышащая', 25, 'tshirt.jpg', 3),
+('Кроссовки для бега', 8990, 2025, 'Индонезия', 'Амортизация', 0, 'shoes.jpg', 3),
+('Волейбольный мяч', 4290, 2025, 'Япония', 'V200W', 12, 'volleyball.jpg'),
+('Скакалка скоростная', 1190, 2024, 'Китай', 'SR-300', 30, 'rope.jpg',);

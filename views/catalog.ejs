@@ -1,3 +1,39 @@
 <%- include('partials/header', { title: 'Каталог' }) %>
-<div class="container my-4"><h2>Каталог</h2></div>
+<div class="container my-4">
+  <h2 class="mb-3">Каталог</h2>
+
+  <div class="mb-2">
+    <span class="filter-label">Категория:</span>
+    <a href="/catalog?sort=<%= sort %>" class="filter-btn <%= !category ? 'active' : '' %>">Все</a>
+    <% categories.forEach(c => { %>
+      <a href="/catalog?category=<%= c.id %>&sort=<%= sort %>"
+         class="filter-btn <%= String(c.id) === String(category) ? 'active' : '' %>"><%= c.name %></a>
+    <% }) %>
+  </div>
+
+  <div class="mb-4">
+    <span class="filter-label">Сортировка:</span>
+    <a href="/catalog?category=<%= category %>&sort=new" class="filter-btn <%= sort === 'new' ? 'active' : '' %>">Новые</a>
+    <a href="/catalog?category=<%= category %>&sort=year" class="filter-btn <%= sort === 'year' ? 'active' : '' %>">По году</a>
+    <a href="/catalog?category=<%= category %>&sort=name" class="filter-btn <%= sort === 'name' ? 'active' : '' %>">По названию</a>
+    <a href="/catalog?category=<%= category %>&sort=price" class="filter-btn <%= sort === 'price' ? 'active' : '' %>">По цене</a>
+  </div>
+
+  <div class="row">
+    <% if (!products.length) { %><p>Товаров нет.</p><% } %>
+    <% products.forEach(p => { %>
+      <div class="col-6 col-md-4 col-lg-3 mb-4">
+        <a href="/catalog/<%= p.id %>" class="text-decoration-none text-dark">
+          <div class="card h-100">
+            <img src="/img/products/<%= p.image %>" class="card-img-top product-img" alt="<%= p.name %>">
+            <div class="card-body">
+              <h6 class="card-title"><%= p.name %></h6>
+              <p class="fw-bold mb-0"><%= Number(p.price).toLocaleString('ru-RU') %> ₽</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    <% }) %>
+  </div>
+</div>
 <%- include('partials/footer') %>
