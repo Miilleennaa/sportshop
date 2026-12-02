@@ -1,0 +1,49 @@
+<%- include('partials/header', { title: 'Регистрация' }) %>
+<div class="container my-4" style="max-width: 560px">
+  <h2 class="mb-3">Регистрация</h2>
+  <form action="/register" method="post" data-ajax novalidate>
+    <div class="mb-3">
+      <label class="form-label">Имя *</label>
+      <input type="text" name="name" class="form-control">
+      <div class="text-danger small" data-error="name"></div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Фамилия *</label>
+      <input type="text" name="surname" class="form-control">
+      <div class="text-danger small" data-error="surname"></div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Отчество</label>
+      <input type="text" name="patronymic" class="form-control">
+      <div class="text-danger small" data-error="patronymic"></div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Логин *</label>
+      <input type="text" name="login" class="form-control">
+      <div class="text-danger small" data-error="login"></div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Email *</label>
+      <input type="email" name="email" class="form-control">
+      <div class="text-danger small" data-error="email"></div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Пароль *</label>
+      <input type="password" name="password" class="form-control">
+      <div class="text-danger small" data-error="password"></div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Повторите пароль *</label>
+      <input type="password" name="password_repeat" class="form-control">
+      <div class="text-danger small" data-error="password_repeat"></div>
+    </div>
+    <div class="form-check mb-3">
+      <input type="checkbox" name="rules" class="form-check-input" id="rules">
+      <label class="form-check-label" for="rules">Я согласен с правилами регистрации</label>
+      <div class="text-danger small" data-error="rules"></div>
+    </div>
+    <div class="text-danger small mb-2" data-error="common"></div>
+    <button class="btn btn-warning">Зарегистрироваться</button>
+  </form>
+</div>
+<%- include('partials/footer') %>

@@ -29,4 +29,6 @@ app.get('/', (req, res) => res.render('index'));
 app.get('/catalog', (req, res) => res.render('catalog'));
 app.get('/contacts', (req, res) => res.render('contacts'));
 
+app.use('/', require('./routes/auth'));
+
 app.listen(3000, () => console.log('Сайт: http://localhost:3000'));

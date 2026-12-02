@@ -1,0 +1,19 @@
+<%- include('partials/header', { title: 'Авторизация' }) %>
+<div class="container my-4" style="max-width: 420px">
+  <h2 class="mb-3">Авторизация</h2>
+  <form action="/login" method="post" data-ajax novalidate>
+    <div class="mb-3">
+      <label class="form-label">Логин</label>
+      <input type="text" name="login" class="form-control">
+      <div class="text-danger small" data-error="login"></div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Пароль</label>
+      <input type="password" name="password" class="form-control">
+      <div class="text-danger small" data-error="password"></div>
+    </div>
+    <div class="text-danger small mb-2" data-error="common"></div>
+    <button class="btn btn-warning">Войти</button>
+  </form>
+</div>
+<%- include('partials/footer') %>

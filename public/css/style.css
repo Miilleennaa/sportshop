@@ -23,3 +23,14 @@ body { background: #f8f9fa; }
   z-index: 1;
   pointer-events: none; 
 }
+
+.btn-warning {
+    background-color: #ff7700 !important; 
+    border-color: #ff7700 !important;     
+    color: #ffffff !important;         
+}
+
+.btn-warning:hover {
+    background-color: #cc5f00 !important; 
+    border-color: #cc5f00 !important;
+}
