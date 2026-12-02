@@ -1,0 +1,47 @@
+<%- include('partials/header', { title: 'Корзина' }) %>
+<div class="container my-4">
+  <h2 class="mb-3">Корзина</h2>
+
+  <% if (!items.length) { %>
+    <p class="d-flex align-items-center gap-2">
+    Корзина пуста.
+    <a href="/catalog" class="btn btn-sm mb-0" style="border:1px solid #ff7700; color:#ff7700; background:#fff;">
+        <span class="me-1">←</span> Перейти в каталог
+    </a>
+</p>
+  <% } else { %>
+    <table class="table align-middle">
+      <thead>
+        <tr><th>Товар</th><th>Цена</th><th>Количество</th><th>Сумма</th><th></th></tr>
+      </thead>
+      <tbody>
+        <% let total = 0; %>
+        <% items.forEach(i => { const sum = Number(i.price) * i.quantity; total += sum; %>
+          <tr>
+            <td><%= i.name %></td>
+            <td><%= Number(i.price).toLocaleString('ru-RU') %> ₽</td>
+            <td>
+              <button class="btn btn-sm" style="border:1px solid #ff7700; color:#ff7700; background:#fff;" data-cart="change" data-id="<%= i.product_id %>" data-delta="-1">−</button>
+              <span class="mx-2"><%= i.quantity %></span>
+              <button class="btn btn-sm" style="border:1px solid #ff7700; color:#ff7700; background:#fff;" data-cart="change" data-id="<%= i.product_id %>" data-delta="1">+</button>
+              <small class="ms-2" style="color:#000;"><%= i.stock %></small>
+            </td>
+            <td><%= sum.toLocaleString('ru-RU') %> ₽</td>
+            <td><button class="btn btn-sm" style="background:#cc5f00; border:1px solid #cc5f00; color:#fff;" data-cart="remove" data-id="<%= i.product_id %>">Удалить</button></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+
+    <h4>Итого: <%= total.toLocaleString('ru-RU') %> ₽</h4>
+
+    <form action="/cart/order" method="post" data-ajax class="mt-3" style="max-width: 400px" novalidate>
+      <label class="form-label">Введите пароль для подтверждения заказа</label>
+      <input type="password" name="password" class="form-control">
+      <div class="text-danger small" data-error="password"></div>
+      <div class="text-danger small" data-error="common"></div>
+      <button class="btn mt-2" style="background:#ff7700; border:1px solid #ff7700; color:#fff;">Сформировать заказ</button>
+    </form>
+  <% } %>
+</div>
+<%- include('partials/footer') %>

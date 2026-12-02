@@ -74,3 +74,8 @@ body { background: #f8f9fa; }
   border-color: #ff7f27;
   color: #fff;
 }
+
+.bg-brand {
+  background-color: #ff7700 !important; 
+  color: #fff !important;
+}
