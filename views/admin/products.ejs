@@ -1,0 +1,35 @@
+<%- include('../partials/header', { title: 'Админ: товары' }) %>
+<div class="container my-4">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <h2 class="page-title mb-0">Товары</h2>
+    <a href="/admin/products/new" class="btn btn-orange">+ Добавить товар</a>
+  </div>
+
+  <div class="admin-card">
+    <table class="table align-middle">
+      <thead>
+        <tr><th>Фото</th><th>Название</th><th>Категория</th><th>Цена</th><th>Остаток</th><th></th></tr>
+      </thead>
+      <tbody>
+        <% products.forEach(p => { %>
+          <tr>
+            <td><img src="/img/products/<%= p.image %>" class="thumb" alt=""></td>
+            <td><%= p.name %></td>
+            <td><%= p.category %></td>
+            <td><%= Number(p.price).toLocaleString('ru-RU') %> ₽</td>
+            <td><%= p.quantity %></td>
+            <td class="text-nowrap">
+              <a href="/admin/products/<%= p.id %>/edit" class="btn btn-sm btn-dark">Изменить</a>
+              <button type="button" class="btn btn-sm btn-outline-orange"
+                      data-confirm-action="/admin/products/<%= p.id %>/delete"
+                      data-confirm-text="Удалить товар «<%= p.name %>»?">Удалить</button>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/confirm-modal') %>
+<%- include('../partials/footer') %>

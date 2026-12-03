@@ -1,0 +1,37 @@
+<%- include('../partials/header', { title: 'Админ: категории' }) %>
+<div class="container my-4" style="max-width: 640px">
+  <h2 class="page-title">Категории</h2>
+
+  <% if (error === 'used') { %>
+    <div class="alert alert-danger">Нельзя удалить категорию, в которой есть товары.</div>
+  <% } else if (error === 'duplicate') { %>
+    <div class="alert alert-danger">Такая категория уже существует.</div>
+  <% } else if (error === 'empty') { %>
+    <div class="alert alert-danger">Введите название категории.</div>
+  <% } %>
+
+  <form method="post" action="/admin/categories" class="input-group mb-4">
+    <input type="text" name="name" class="form-control" placeholder="Название новой категории">
+    <button class="btn btn-orange">Добавить</button>
+  </form>
+
+  <div class="admin-card">
+    <table class="table align-middle">
+      <tbody>
+        <% categories.forEach(c => { %>
+          <tr>
+            <td><%= c.name %></td>
+            <td class="text-end">
+              <button type="button" class="btn btn-sm btn-outline-orange"
+                      data-confirm-action="/admin/categories/<%= c.id %>/delete"
+                      data-confirm-text="Удалить категорию «<%= c.name %>»?">Удалить</button>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/confirm-modal') %>
+<%- include('../partials/footer') %>

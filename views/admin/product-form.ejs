@@ -1,0 +1,49 @@
+<%- include('../partials/header', { title: 'Админ: товар' }) %>
+<div class="container my-4" style="max-width: 640px">
+  <h2 class="page-title"><%= product ? 'Редактирование товара' : 'Новый товар' %></h2>
+
+  <div class="admin-card p-4">
+    <form method="post" enctype="multipart/form-data"
+          action="<%= product ? '/admin/products/' + product.id : '/admin/products' %>">
+      <div class="mb-3">
+        <label class="form-label">Название</label>
+        <input type="text" name="name" class="form-control" required value="<%= product ? product.name : '' %>">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Категория</label>
+        <select name="category_id" class="form-select" required>
+          <% categories.forEach(c => { %>
+            <option value="<%= c.id %>" <%= product && product.category_id === c.id ? 'selected' : '' %>><%= c.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Цена, ₽</label>
+        <input type="number" name="price" min="0" step="0.01" class="form-control" required value="<%= product ? product.price : '' %>">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Год выпуска</label>
+        <input type="number" name="year" min="1900" max="2100" class="form-control" required value="<%= product ? product.year : '' %>">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Страна-производитель</label>
+        <input type="text" name="country" class="form-control" required value="<%= product ? product.country : '' %>">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Модель</label>
+        <input type="text" name="model" class="form-control" required value="<%= product ? product.model : '' %>">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Количество в наличии</label>
+        <input type="number" name="quantity" min="0" class="form-control" required value="<%= product ? product.quantity : '' %>">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Фото <%= product ? '(оставьте пустым, чтобы не менять)' : '' %></label>
+        <input type="file" name="image" accept="image/*" class="form-control">
+      </div>
+      <button class="btn btn-orange">Сохранить</button>
+      <a href="/admin/products" class="btn btn-outline-dark">Назад</a>
+    </form>
+  </div>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,30 @@
+<div class="modal fade" id="cfModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content confirm-modal">
+      <div class="modal-header">
+        <h5 class="modal-title">Подтверждение</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="cfText"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Отмена</button>
+        <form id="cfForm" method="post" class="m-0">
+          <button class="btn btn-orange">Да, удалить</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const modal = new bootstrap.Modal(document.getElementById('cfModal'));
+  document.querySelectorAll('[data-confirm-action]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('cfText').textContent = btn.dataset.confirmText;
+      document.getElementById('cfForm').action = btn.dataset.confirmAction;
+      modal.show();
+    });
+  });
+});
+</script>

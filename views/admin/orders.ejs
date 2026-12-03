@@ -1,0 +1,86 @@
+<%- include('../partials/header', { title: 'Админ: заказы' }) %>
+<div class="container my-4">
+  <h2 class="page-title">Заказы</h2>
+
+  <div class="mb-3">
+    <a href="/admin/orders" class="filter-btn <%= !status ? 'active' : '' %>">Все</a>
+    <a href="/admin/orders?status=new" class="filter-btn <%= status === 'new' ? 'active' : '' %>">Новые</a>
+    <a href="/admin/orders?status=confirmed" class="filter-btn <%= status === 'confirmed' ? 'active' : '' %>">Подтверждённые</a>
+    <a href="/admin/orders?status=cancelled" class="filter-btn <%= status === 'cancelled' ? 'active' : '' %>">Отменённые</a>
+  </div>
+
+  <div class="admin-card">
+    <table class="table align-middle">
+      <thead>
+        <tr><th>№</th><th>Дата и время</th><th>Заказчик</th><th>Товаров, шт.</th><th>Статус</th><th>Действия</th></tr>
+      </thead>
+      <tbody>
+        <% if (!orders.length) { %>
+          <tr><td colspan="6" class="text-center text-muted py-4">Заказов нет</td></tr>
+        <% } %>
+        <% orders.forEach(o => { %>
+          <tr>
+            <td><%= o.id %></td>
+            <td><%= new Date(o.created_at).toLocaleString('ru-RU') %></td>
+            <td><%= o.surname %> <%= o.name %> <%= o.patronymic || '' %></td>
+            <td><%= o.total_qty %></td>
+            <td>
+              <span class="status-badge status-<%= o.status %>"><%= statusText[o.status] %></span>
+              <% if (o.reject_reason) { %><div class="reject-note">Причина: <%= o.reject_reason %></div><% } %>
+            </td>
+            <td>
+              <% if (o.status === 'new') { %>
+                <form method="post" action="/admin/orders/<%= o.id %>/confirm" class="d-inline">
+                  <button class="btn btn-success btn-sm">Подтвердить</button>
+                </form>
+                <button type="button" class="btn btn-outline-orange btn-sm" data-cancel-order="<%= o.id %>">Отменить</button>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal fade" id="cancelModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content confirm-modal">
+      <div class="modal-header">
+        <h5 class="modal-title">Отмена заказа №<span id="cancelOrderId"></span></h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <form id="cancelForm" method="post" action="" data-ajax novalidate>
+        <div class="modal-body">
+          <label class="form-label">Причина отказа (её увидит покупатель)</label>
+          <textarea name="reason" class="form-control" rows="3"></textarea>
+          <div class="text-danger small mt-1" data-error="reason"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Назад</button>
+          <button class="btn btn-orange">Отменить заказ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const modal = new bootstrap.Modal(document.getElementById('cancelModal'));
+  const form = document.getElementById('cancelForm');
+  document.querySelectorAll('[data-cancel-order]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.cancelOrder;
+      document.getElementById('cancelOrderId').textContent = id;
+      form.action = '/admin/orders/' + id + '/cancel';
+      form.reason.value = '';
+      form.reason.classList.remove('is-invalid');
+      form.querySelector('[data-error="reason"]').textContent = '';
+      modal.show();
+    });
+  });
+});
+</script>
+
+<%- include('../partials/footer') %>
