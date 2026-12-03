@@ -79,3 +79,145 @@ body { background: #f8f9fa; }
   background-color: #ff7700 !important; 
   color: #fff !important;
 }
+
+:root {
+  --accent: #ff7f27;
+  --accent-dark: #e5681a;
+}
+
+.page-title {
+  border-left: 6px solid var(--accent);
+  padding-left: 14px;
+  margin-bottom: 24px;
+  font-weight: 700;
+}
+
+.btn-orange {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn-orange:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: #fff;
+}
+
+.btn-outline-orange {
+  background: #fff;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+.btn-outline-orange:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.profile-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #212529;
+  color: #fff;
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 28px;
+}
+.profile-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #fff;
+  color: #000000;
+  font-size: 28px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.order-card {
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+.order-card .order-head {
+  background: #212529;
+  color: #fff;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.status-badge {
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+.status-new { background: var(--accent); }
+.status-confirmed { background: #198754; }
+.status-cancelled { background: #dc3545; }
+
+.order-reason {
+  background: #fff3f3;
+  border-left: 4px solid #dc3545;
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+.contact-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.contact-label {
+  font-size: 13px;
+  color: #6c757d;
+}
+.contact-value {
+  font-weight: 600;
+  color: #212529;
+}
+.map-img {
+  width: 100%;
+  border-radius: 12px;
+  border: 3px solid var(--accent);
+}
+
+.confirm-modal {
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.confirm-modal .modal-header {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+}
+.confirm-modal .modal-footer {
+  border: 0;
+}

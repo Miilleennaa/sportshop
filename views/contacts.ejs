@@ -1,3 +1,45 @@
 <%- include('partials/header', { title: 'Контакты' }) %>
-<div class="container my-4"><h2>Контакты</h2></div>
+<div class="container my-4">
+  <h2 class="page-title">Контакты</h2>
+
+  <div class="row">
+    <div class="col-lg-5 mb-4">
+      <div class="contact-card">
+        <div class="contact-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#FFFFFF"><path d="M13.41,11.41Q14,10.83 14,10q0-0.83-0.59-1.41T12,8T10.59,8.59T10,10t0.59,1.41T12,12t1.41-0.59ZM12,19.35q3.05-2.8 4.53-5.09Q18,11.98 18,10.2q0-2.73-1.74-4.46Q14.53,4 12,4T7.74,5.74Q6,7.47 6,10.2q0,1.78 1.48,4.06T12,19.35ZM12,22q-4.02-3.43-6.01-6.36T4,10.2Q4,6.45 6.41,4.22T12,2t5.59,2.22T20,10.2q0,2.5-1.99,5.44Q16.03,18.58 12,22Zm0-12Z"/></svg></div>
+        <div>
+          <div class="contact-label">Адрес</div>
+          <div class="contact-value">г. Владимир, ул. Гастелло, д. 10</div>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#FFFFFF"><path d="M19.95,21q-3.13,0-6.18-1.36T8.23,15.78q-2.5-2.5-3.86-5.55T3,4.05Q3,3.6 3.3,3.3T4.05,3H8.1Q8.45,3 8.73,3.24T9.05,3.8L9.7,7.3Q9.75,7.7 9.68,7.97T9.4,8.45L6.98,10.9q0.5,0.93 1.19,1.79t1.51,1.66q0.78,0.78 1.63,1.44T13.1,17l2.35-2.35q0.22-0.23 0.59-0.34t0.71-0.06l3.45,0.7q0.35,0.1 0.57,0.36T21,15.9v4.05q0,0.45-0.3,0.75T19.95,21ZM6.03,9L7.68,7.35L7.25,5H5.03Q5.15,6.02 5.38,7.02T6.03,9Zm8.95,8.95q0.97,0.43 1.99,0.68T19,18.95v-2.2l-2.35-0.48l-1.68,1.68ZM6.03,9Zm8.95,8.95Z"/></svg></div>
+        <div>
+          <div class="contact-label">Телефон</div>
+          <div class="contact-value">+7 (915) 799-08-95</div>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#FFFFFF"><path d="M4,20q-0.82,0-1.41-0.59T2,18V6Q2,5.18 2.59,4.59T4,4H20q0.83,0 1.41,0.59Q22,5.18 22,6V18q0,0.82-0.59,1.41T20,20H4Zm8-7L4,8V18H20V8l-8,5Zm0-2l8-5H4l8,5ZM4,8V6V8V18V8Z"/></svg></div>
+        <div>
+          <div class="contact-label">Электронная почта</div>
+          <div class="contact-value">info@sportmax.ru</div>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#FFFFFF"><path d="M15.3,16.7l1.4-1.4L13,11.6V7H11v5.4l4.3,4.3ZM12,22q-2.07,0-3.9-0.79q-1.82-0.79-3.17-2.14Q3.58,17.73 2.79,15.9T2,12Q2,9.92 2.79,8.1Q3.58,6.27 4.93,4.93Q6.28,3.57 8.1,2.79Q9.93,2 12,2t3.9,0.79t3.17,2.14q1.35,1.35 2.14,3.17Q22,9.92 22,12t-0.79,3.9t-2.14,3.17q-1.35,1.35-3.17,2.14T12,22Zm0-10Zm0,8q3.33,0 5.66-2.34T20,12q0-3.33-2.34-5.66T12,4Q8.68,4 6.34,6.34T4,12t2.34,5.66T12,20Z"/></svg></div>
+        <div>
+          <div class="contact-label">Режим работы</div>
+          <div class="contact-value">ежедневно 9:00–21:00</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7 mb-4">
+      <img src="/img/map.png" class="map-img" alt="Карта проезда">
+    </div>
+  </div>
+</div>
 <%- include('partials/footer') %>

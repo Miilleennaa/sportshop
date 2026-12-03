@@ -1,0 +1,85 @@
+<%- include('partials/header', { title: 'Личный кабинет' }) %>
+<div class="container my-4">
+
+  <div class="profile-head">
+    <div class="profile-avatar"><%= user.name.charAt(0).toUpperCase() %></div>
+    <div>
+      <h3 class="mb-0"><%= user.surname %> <%= user.name %></h3>
+      <div class="text-white-50">Логин: <%= user.login %></div>
+    </div>
+  </div>
+
+  <h2 class="page-title">Мои заказы</h2>
+
+  <% if (!orders.length) { %>
+    <div class="alert alert-light border">
+      У вас пока нет заказов. <a href="/catalog" class="text-decoration-none fw-bold" style="color: #ff7f27">Перейти в каталог</a>
+    </div>
+  <% } %>
+
+  <% orders.forEach(o => { %>
+    <div class="card order-card mb-4">
+      <div class="order-head">
+        <span>Заказ №<%= o.id %> от <%= new Date(o.created_at).toLocaleString('ru-RU') %></span>
+        <span class="status-badge status-<%= o.status %>"><%= statusText[o.status] %></span>
+      </div>
+      <div class="card-body">
+        <table class="table table-sm align-middle">
+          <thead><tr><th>Наименование</th><th style="width: 120px">Количество</th></tr></thead>
+          <tbody>
+            <% let total = 0; %>
+            <% o.items.forEach(i => { total += i.quantity; %>
+              <tr><td><%= i.product_name %></td><td><%= i.quantity %> шт.</td></tr>
+            <% }) %>
+          </tbody>
+        </table>
+        <p class="mb-3">Всего товаров: <b><%= total %></b></p>
+
+        <% if (o.status === 'cancelled') { %>
+          <div class="order-reason"><b>Причина отказа:</b> <%= o.reject_reason %></div>
+        <% } %>
+
+        <% if (o.status === 'new') { %>
+          <button type="button" class="btn btn-outline-orange btn-sm" data-delete-order="<%= o.id %>">Удалить заказ</button>
+        <% } %>
+      </div>
+    </div>
+  <% }) %>
+</div>
+
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content confirm-modal">
+      <div class="modal-header">
+        <h5 class="modal-title">Удаление заказа</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        Вы действительно хотите удалить заказ №<b id="confirmOrderId"></b>?
+        Товары вернутся на склад.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Отмена</button>
+        <form id="deleteForm" method="post" class="m-0">
+          <button class="btn btn-orange">Да, удалить</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const modal = new bootstrap.Modal(document.getElementById('confirmModal'));
+  document.querySelectorAll('[data-delete-order]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.deleteOrder;
+      document.getElementById('confirmOrderId').textContent = id;
+      document.getElementById('deleteForm').action = '/profile/orders/' + id + '/delete';
+      modal.show();
+    });
+  });
+});
+</script>
+
+<%- include('partials/footer') %>
