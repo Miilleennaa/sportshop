@@ -87,7 +87,7 @@ router.post('/order', requireAuth, async (req, res) => {
     const items = (await client.query(
       `SELECT ci.product_id, ci.quantity, p.name, p.price, p.quantity AS stock
        FROM cart_items ci JOIN products p ON p.id = ci.product_id
-       WHERE ci.user_id = $1 FOR UPDATE OF p`,
+       WHERE ci.user_id = $1`,
       [uid]
     )).rows;
 
@@ -114,9 +114,6 @@ router.post('/order', requireAuth, async (req, res) => {
         `INSERT INTO order_items(order_id, product_id, product_name, price, quantity)
          VALUES($1, $2, $3, $4, $5)`,
         [o.id, i.product_id, i.name, i.price, i.quantity]
-      );
-      await client.query(
-        'UPDATE products SET quantity = quantity - $1 WHERE id = $2', [i.quantity, i.product_id]
       );
     }
     await client.query('DELETE FROM cart_items WHERE user_id = $1', [uid]);

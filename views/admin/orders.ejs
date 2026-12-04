@@ -2,6 +2,13 @@
 <div class="container my-4">
   <h2 class="page-title">Заказы</h2>
 
+  <% if (error === 'stock') { %>
+    <div class="alert alert-danger">
+      Заказ №<%= errorOrder %> подтвердить нельзя: на складе не хватает товара.
+      Пополните остаток в разделе «Товары» или отмените заказ с указанием причины.
+    </div>
+  <% } %>
+
   <div class="mb-3">
     <a href="/admin/orders" class="filter-btn <%= !status ? 'active' : '' %>">Все</a>
     <a href="/admin/orders?status=new" class="filter-btn <%= status === 'new' ? 'active' : '' %>">Новые</a>

@@ -19,16 +19,10 @@ router.get('/', requireAuth, async (req, res) => {
 });
 
 router.post('/orders/:id/delete', requireAuth, async (req, res) => {
-  const id = parseInt(req.params.id);
-  const o = (await db.query(
-    `SELECT id FROM orders WHERE id = $1 AND user_id = $2 AND status = 'new'`,
-    [id, req.session.user.id]
-  )).rows[0];
-
-  if (o) {
-    await db.restoreStock(id);
-    await db.query('DELETE FROM orders WHERE id = $1', [id]);
-  }
+  await db.query(
+    `DELETE FROM orders WHERE id = $1 AND user_id = $2 AND status = 'new'`,
+    [parseInt(req.params.id), req.session.user.id]
+  );
   res.redirect('/profile');
 });
 

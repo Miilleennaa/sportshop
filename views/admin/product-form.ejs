@@ -1,10 +1,15 @@
 <%- include('../partials/header', { title: 'Админ: товар' }) %>
+<% const nowYear = new Date().getFullYear(); %>
 <div class="container my-4" style="max-width: 640px">
-  <h2 class="page-title"><%= product ? 'Редактирование товара' : 'Новый товар' %></h2>
+  <h2 class="page-title"><%= editId ? 'Редактирование товара' : 'Новый товар' %></h2>
+
+  <% if (error) { %>
+    <div class="alert alert-danger"><%= error %></div>
+  <% } %>
 
   <div class="admin-card p-4">
     <form method="post" enctype="multipart/form-data"
-          action="<%= product ? '/admin/products/' + product.id : '/admin/products' %>">
+          action="<%= editId ? '/admin/products/' + editId : '/admin/products' %>">
       <div class="mb-3">
         <label class="form-label">Название</label>
         <input type="text" name="name" class="form-control" required value="<%= product ? product.name : '' %>">
@@ -13,7 +18,7 @@
         <label class="form-label">Категория</label>
         <select name="category_id" class="form-select" required>
           <% categories.forEach(c => { %>
-            <option value="<%= c.id %>" <%= product && product.category_id === c.id ? 'selected' : '' %>><%= c.name %></option>
+            <option value="<%= c.id %>" <%= product && String(product.category_id) === String(c.id) ? 'selected' : '' %>><%= c.name %></option>
           <% }) %>
         </select>
       </div>
@@ -22,8 +27,8 @@
         <input type="number" name="price" min="0" step="0.01" class="form-control" required value="<%= product ? product.price : '' %>">
       </div>
       <div class="mb-3">
-        <label class="form-label">Год выпуска</label>
-        <input type="number" name="year" min="1900" max="2100" class="form-control" required value="<%= product ? product.year : '' %>">
+        <label class="form-label">Год выпуска (не позже <%= nowYear %>)</label>
+        <input type="number" name="year" min="1900" max="<%= nowYear %>" class="form-control" required value="<%= product ? product.year : '' %>">
       </div>
       <div class="mb-3">
         <label class="form-label">Страна-производитель</label>
@@ -35,10 +40,10 @@
       </div>
       <div class="mb-3">
         <label class="form-label">Количество в наличии</label>
-        <input type="number" name="quantity" min="0" class="form-control" required value="<%= product ? product.quantity : '' %>">
+        <input type="number" name="quantity" min="0" step="1" class="form-control" required value="<%= product ? product.quantity : '' %>">
       </div>
       <div class="mb-3">
-        <label class="form-label">Фото <%= product ? '(оставьте пустым, чтобы не менять)' : '' %></label>
+        <label class="form-label">Фото <%= editId ? '(оставьте пустым, чтобы не менять)' : '' %></label>
         <input type="file" name="image" accept="image/*" class="form-control">
       </div>
       <button class="btn btn-orange">Сохранить</button>
